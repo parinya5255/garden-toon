@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Toon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="header-left">
+            <h1 class="logo" onclick="showPage('home')">garden toon 🌸</h1>
+        </div>
+        <div class="header-center">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+        </div>
+        <div class="header-right">
+            <nav class="nav-icons">
+                <i class="fas fa-home active" id="nav-home" onclick="showPage('home')"></i>
+                <i class="fas fa-history" id="nav-history" onclick="showPage('history')"></i>
+                <i class="fas fa-bookmark" id="nav-bookmark" onclick="showPage('bookmark')"></i>
+                <i class="fas fa-coins" id="nav-coins" onclick="showPage('coins')"></i>
+                <i class="fas fa-user" id="nav-user" onclick="showPage('login')"></i>
+                <i class="fas fa-cog" id="nav-cog" onclick="showPage('setting')"></i>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 1. หน้าหลัก (HOME) -->
+        <div id="page-home" class="view-page">
+            <div class="category-wrapper">
+                <button class="btn-cat" onclick="scrollToSection('manga')">Manga</button>
+                <button class="btn-cat" onclick="scrollToSection('manhwa')">Manhwa</button>
+                <button class="btn-cat" onclick="scrollToSection('manhua')">Manhua</button>
+            </div>
+            <section class="comic-section"><h2 class="section-title">Recommended for you</h2><div class="comic-grid" id="grid-recommended"></div></section>
+            <section class="comic-section" id="section-manga"><h2 class="section-title">Manga</h2><div class="comic-grid" id="grid-manga"></div></section>
+            <section class="comic-section" id="section-manhwa"><h2 class="section-title">Manhwa</h2><div class="comic-grid" id="grid-manhwa"></div></section>
+            <section class="comic-section" id="section-manhua"><h2 class="section-title">Manhua</h2><div class="comic-grid" id="grid-manhua"></div></section>
+        </div>
+
+        <!-- 2. หน้าประวัติ -->
+        <div id="page-history" class="view-page" style="display:none;"><h2 class="history-label">History</h2><div class="comic-grid" id="grid-history"></div></div>
+
+        <!-- 3. หน้าบันทึก -->
+        <div id="page-bookmark" class="view-page" style="display:none;"><h2 class="history-label">My Bookmarks</h2><div class="comic-grid" id="grid-bookmark"></div></div>
+
+        <!-- 4. หน้า Coin Store -->
+        <div id="page-coins" class="view-page" style="display:none;"><h1 class="store-title">Coin Store</h1><div class="coin-grid-store" id="coin-store-list"></div></div>
+
+        <!-- 5. หน้ารายละเอียด -->
+        <div id="page-detail" class="view-page" style="display:none;">
+            <button class="btn-back" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back</button>
+            <div class="detail-header">
+                <div class="detail-cover" id="detail-cover-img"></div>
+                <div class="detail-info">
+                    <h1 id="detail-title">Title</h1>
+                    <div class="tags"><span class="tag tag-red" id="detail-type">Type</span><span class="tag tag-blue">Ongoing</span><span class="tag tag-rating">⭐ 4.8</span></div>
+                    <div class="action-btns">
+                        <button class="btn-read" onclick="alert('Starting to read!')">Read First</button>
+                        <button class="btn-heart-circle" id="detail-fav-btn"><i class="far fa-bookmark"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="chapter-section"><div class="chapter-header"><h3>Chapters</h3></div><div class="chapter-list" id="chapter-list"></div></div>
+        </div>
+
+        <!-- 6. หน้า Setting -->
+        <div id="page-setting" class="view-page" style="display:none;">
+            <div class="setting-box">
+                <h1 class="setting-title">Setting</h1>
+                <div class="setting-menu">
+                    <div class="setting-item">Setting Account</div>
+                    <div class="setting-item">Notifications</div>
+                    <div class="setting-item">Language settings</div>
+                    <div class="setting-item">User Agreement</div>
+                    <div class="setting-item">Privacy Policy</div>
+                </div>
+                <button id="logout-btn" class="btn-logout" onclick="handleLogout()" style="display: none;">Log Out</button>
+            </div>
+        </div>
+
+<!-- 7. หน้า Log In (ส่วนที่แก้ไข) -->
+<div id="page-login" class="view-page" style="display:none;">
+    <div class="auth-box">
+        <div class="auth-user-icon"><i class="far fa-user-circle"></i></div>
+        <h1 class="auth-title">Log In Account</h1>
+        <div class="auth-form">
+            <div class="auth-group">
+                <label>Account Name</label>
+                <input type="text" class="auth-input">
+            </div>
+            <div class="auth-group">
+                <label>Password</label>
+                <!-- เพิ่ม wrapper และไอคอนดวงตาตรงนี้ -->
+                <div class="password-wrapper">
+                    <input type="password" class="auth-input" id="login-pass">
+                    <i class="far fa-eye toggle-eye" onclick="togglePassword('login-pass', this)"></i>
+                </div>
+            </div>
+            <button class="btn-confirm-auth" onclick="handleAuth('login')">confirm</button>
+            <div class="auth-footer-links">
+                <span onclick="showPage('signup')">sign up</span>
+                <span>Forgot your password?</span>
+            </div>
+            <button class="btn-social google"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18"> Log in with</button>
+            <button class="btn-social facebook"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" width="18"> Log in with</button>
+        </div>
+    </div>
+</div>
+
+<!-- 8. หน้า Sign Up (ส่วนที่แก้ไข) -->
+<div id="page-signup" class="view-page" style="display:none;">
+    <div class="auth-box">
+        <div class="auth-user-icon"><i class="far fa-user-circle"></i></div>
+        <h1 class="auth-title">Sign Up Account</h1>
+        <div class="auth-form">
+            <div class="auth-group">
+                <label>Account Name</label>
+                <input type="text" class="auth-input">
+            </div>
+            <div class="auth-group">
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" class="auth-input" id="signup-pass">
+                    <i class="far fa-eye toggle-eye" onclick="togglePassword('signup-pass', this)"></i>
+                </div>
+            </div>
+            <div class="auth-group">
+                <label>confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" class="auth-input" id="signup-confirm">
+                    <i class="far fa-eye toggle-eye" onclick="togglePassword('signup-confirm', this)"></i>
+                </div>
+            </div>
+            <button class="btn-confirm-auth" onclick="handleAuth('signup')">confirm</button>
+            <div class="auth-footer-links center"><span onclick="showPage('login')">Log In</span></div>
+            <button class="btn-social google"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18"> Sign Up with</button>
+            <button class="btn-social facebook"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" width="18"> Sign Up with</button>
+        </div>
+    </div>
+</div>
+
+<!-- 9. หน้า User Profile (แก้ไขส่วน Username) -->
+<div id="page-user" class="view-page" style="display:none;">
+    <div class="auth-box">
+        <div class="auth-user-icon"><i class="fas fa-user-circle" style="color: #6a538a;"></i></div>
+        <h1 class="auth-title">My Account</h1>
+        
+        <div class="user-info-box">
+            <!-- เพิ่มไอคอนแก้ไข (Edit) เข้าไปที่นี่ -->
+            <p>
+                <strong>Username:</strong> 
+                <span id="display-username">GardenToon_User</span> 
+                <i class="fas fa-edit" onclick="editUsername()" style="cursor:pointer; margin-left:10px; color: #6a538a; font-size: 0.9rem;" title="Change Username"></i>
+            </p>
+            <p><strong>Status:</strong> <span style="color: green;">Online</span></p>
+            <p><strong>Coins:</strong> 0 เหรียญ</p>
+        </div>
+        
+        <button class="btn-logout" style="display: inline-block; width: 100%; margin-top: 20px;" onclick="handleLogout()">Log Out</button>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
